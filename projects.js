@@ -19,7 +19,7 @@ window.SITE = {
 window.PROJECTS = [
   {
     "date": "2026-12-08",
-    "deploy_url": "https://jasoseo-gyojeongji.vercel.app",
+    "deploy_url": "",
     "repo_url": "",
     "video": "media/videos/jasoseo-gyojeongji.webm",
     "thumbnail": "media/images/jasoseo-gyojeongji.png",
@@ -27,7 +27,6 @@ window.PROJECTS = [
       "HTML",
       "CSS",
       "JavaScript",
-      "Vercel",
       "Claude Code"
     ],
     "agent": "Claude Code",
@@ -36,7 +35,7 @@ window.PROJECTS = [
     "type": "web",
     "title": "자소서 교정지 — 기존 자소서로 경험 카드를 만들고, 초안부터 교정까지",
     "summary": "기존 자소서를 STAR 경험 카드로 정리하고, 초안 작성·교정까지 돕는 웹앱",
-    "description": "예전에 쓴 자기소개서를 붙여 넣으면 STAR 기법(상황·과제·행동·결과)에 맞춘 경험 카드 초안으로 정리해 주는 웹앱이에요. STAR 기법으로 경험 카드를 만들어 두면 새 문항에 맞는 경험을 추천하고, 고른 경험으로 문항 유형(지원동기·실패·협업·장단점 등)에 맞춘 초안을 써 줘요.\n\n원고지에 직접 쓰면서 어미 반복, '그' 반복, 상투 표현, 긴 문장, 카드와 다른 숫자 같은 고칠 곳이 바로 표시되고, 표시를 누르면 그 자리에 고친 문장 선택지 3개가 떠서 골라 바꿀 수 있어요.\n\n서버 없이 HTML·CSS·JavaScript만으로 Claude Code와 함께 만들어 Vercel에 배포했고, 쓴 글은 브라우저에만 저장되어 외부로 나가지 않아요. 영상은 예시 데이터로 시연했어요."
+    "description": "예전에 쓴 자기소개서를 붙여 넣으면 STAR 기법(상황·과제·행동·결과)에 맞춘 경험 카드 초안으로 정리해 주는 웹앱이에요. STAR 기법으로 경험 카드를 만들어 두면 새 문항에 맞는 경험을 추천하고, 고른 경험으로 문항 유형(지원동기·실패·협업·장단점 등)에 맞춘 초안을 써 줘요.\n\n원고지에 직접 쓰면서 어미 반복, '그' 반복, 상투 표현, 긴 문장, 카드와 다른 숫자 같은 고칠 곳이 바로 표시되고, 표시를 누르면 그 자리에 고친 문장 선택지 3개가 떠서 골라 바꿀 수 있어요.\n\n서버 없이 HTML·CSS·JavaScript만으로 Claude Code와 함께 만들었고, 쓴 글은 브라우저에만 저장되어 외부로 나가지 않아요. 영상은 예시 데이터로 시연했어요."
   },
   {
     "date": "2026-12-08",
