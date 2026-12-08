@@ -73,7 +73,7 @@
   function layout(active) {
     const link = (key, href, label) => h("a", { class: active === key ? "on" : "", href, "aria-current": active === key ? "page" : null }, label);
     document.body.prepend(h("header", { class: "hdr" }, h("div", { class: "wrap" },
-      h("a", { class: "brand", href: "index.html" }, S.avatar ? h("img", { class: "bav", src: S.avatar, alt: "" }) : null, "VIBE", h("span", { class: "bolt" }, "⚡"), "SHOWCASE", h("span", { class: "tag" }, "MY")),
+      h("a", { class: "brand", href: "index.html" }, S.avatar ? h("img", { class: "bav", src: S.avatar, alt: "" }) : null, "VIBE", h("span", { class: "bolt" }, "⚡"), "SHOWCASE", h("span", { class: "tag" }, "JooEun's")),
       h("nav", { class: "nav", "aria-label": "주요 메뉴" }, link("gallery", "index.html", "갤러리"), link("agents", "agents.html", "에이전트 가이드")),
       h("button", { class: "btn", type: "button", title: "에이전트가 읽는 게시 안내문 보기", onclick: openGuide }, ">_ /llms.txt"))));
     document.body.append(h("footer", { class: "foot" }, h("div", { class: "wrap" },

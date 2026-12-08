@@ -144,10 +144,10 @@ a.chip:hover{background:var(--lime)}
 .av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
 .fme{display:inline-flex;align-items:center;gap:8px}.fme img{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
 .hero-left{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
-.me{position:relative;margin:0;width:204px;padding-top:70px}
+.me{position:relative;margin:0;width:204px;padding-top:100px}
 .me img{display:block;width:204px;height:auto;filter:drop-shadow(5px 5px 0 rgba(28,27,27,.12));animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.bubble{position:absolute;top:0;right:8px;z-index:1;width:max-content;max-width:220px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.45;font-weight:600;box-shadow:3px 3px 0 var(--lime)}
-.bubble::after{content:"";position:absolute;left:40%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bubble{position:absolute;top:0;right:8px;z-index:1;width:max-content;max-width:330px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 18px;font-size:18px;line-height:1.45;font-weight:600;box-shadow:4px 4px 0 var(--lime)}
+.bubble::after{content:"";position:absolute;right:30%;bottom:-10px;width:18px;height:18px;background:#fff;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(max-width:860px){
   .hero,.detail{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
@@ -159,5 +159,6 @@ a.chip:hover{background:var(--lime)}
   .flow{grid-template-columns:1fr 1fr}.rows li{grid-template-columns:1fr;gap:4px}
 }
 @media(max-width:520px){.flow{grid-template-columns:1fr}.stat{padding:20px}
-  .hero-left{grid-template-columns:1fr}.me{justify-self:center;width:170px}.me img{width:170px}}
+  .hero-left{grid-template-columns:1fr}.me{justify-self:center;width:170px}.me img{width:170px}
+  .bubble{right:auto;left:50%;transform:translateX(-50%);max-width:calc(100vw - 48px);font-size:16px}.bubble::after{right:auto;left:calc(50% - 9px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
