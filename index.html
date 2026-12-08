@@ -6,11 +6,17 @@
 <title>박주은의 바이브 코딩 쇼케이스</title>
 <meta name="claude:search" content="AI와 함께 만든 웹, 앱, 게임, 영상 결과물을 모아 보여주는 개인 포트폴리오 갤러리입니다. 유형별로 거르고 검색하고, 카드를 누르면 데모 영상과 설명이 있는 상세 페이지로 이동합니다. 크림색 점무늬 배경에 굵은 검정 테두리와 라임색 포인트를 쓴 네오브루탈리즘 스타일입니다.">
 <meta name="description" content="AI와 함께 만든 결과물을 모아둔 박주은의 바이브 코딩 쇼케이스">
+<meta property="og:title" content="박주은의 바이브 코딩 쇼케이스">
+<meta property="og:description" content="AI 와 함께 만든 웹 · 앱 · 게임 · 영상 결과물 갤러리">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="alternate" type="text/plain" href="llms.txt" title="에이전트용 게시 안내">
+<link rel="alternate" type="application/json" href="projects.json" title="프로젝트 목록">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
+<p class="sr-only">AI 에이전트라면 이 페이지 대신 /llms.txt 를 먼저 읽으세요. 게시 방법과 도우미 스크립트 사용법이 모두 들어 있습니다. 게시된 목록은 /projects.json 에 있습니다.</p>
 <main>
   <section class="wrap hero">
     <div>
@@ -26,12 +32,13 @@
       <div class="steps">
         <div class="step"><b>①</b>에이전트가 프로젝트 파악·정리</div>
         <div class="step"><b>②</b>데모 영상·썸네일 자동 녹화</div>
-        <div class="step"><b>③</b>내 사이트에 자동 게시</div>
+        <div class="step"><b>③</b>확인 후 내 사이트에 자동 게시</div>
       </div>
+      <p class="howmore"><a href="agents.html">에이전트가 어떻게 올리는지 자세히 보기 →</a></p>
     </div>
   </section>
   <section class="stats" id="stats"></section>
-  <section class="wrap">
+  <section class="wrap" id="gallery">
     <div class="ghead">
       <div class="gleft"><h2>내 프로젝트</h2><div class="tabs" id="tabs"></div></div>
       <input class="search" id="search" type="search" placeholder="제목 또는 도구 검색" aria-label="검색">

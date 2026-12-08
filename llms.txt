@@ -10,6 +10,8 @@
 - 이 문서를 읽은 주소(=쇼케이스 사이트 주소)를 `SITE` 라고 부릅니다. (예: https://park-juen.vercel.app)
 - 도우미 스크립트: `SITE/add-project.mjs` (프로젝트 추가·수정·삭제), `SITE/record.mjs` (데모 영상·썸네일 녹화). Node 18+ 필요, 다른 의존성 없음.
 - 쇼케이스 저장소 주소는 `SITE/projects.js` 안의 `SITE.repo` 에 있습니다.
+- 게시된 목록(기계용): `SITE/projects.json` — 이미 있는 id 확인, 게시 결과 확인에 씁니다.
+- 사람용 안내: `SITE/agents.html`
 
 ---
 
@@ -19,9 +21,10 @@
 2. **현재 프로젝트를 먼저 이해**: README, package.json, 소스, 실행 화면으로 무엇을 만들었는지 파악하세요. 사용자에게 처음부터 다 묻지 말고, **알아낼 수 없는 것만** 물으세요.
 3. **업로드 직전 최종 확인**: 올라갈 내용(제목·한 줄 요약·설명·유형·배포 주소·소스 주소·영상)을 한국어로 보여주고 **OK 를 받은 뒤에만** push 하세요. 이 사이트는 누구나 볼 수 있습니다.
 4. **보안**: API 키, .env 값, 비밀번호, 개인정보, 회사·사내 기밀이 영상·스크린샷·설명·repo_url 에 나오지 않게 하세요. 영상에 보이는 화면도 확인하세요. 비공개 저장소 주소는 repo_url 에 넣지 마세요. 의심되면 사용자에게 물어보세요.
-5. **지금 프로젝트의 파일을 더럽히지 마세요**: 녹화 도구·영상은 쇼케이스 저장소 폴더 안에서만 다룹니다. 현재 프로젝트에는 아무것도 추가하지 않습니다.
+5. **지금 프로젝트의 파일을 더럽히지 마세요**: 녹화 도구·영상은 쇼케이스 저장소 폴더 안에서만 다룹니다. 현재 프로젝트에는 게시 기록 파일 `.vibe-showcase.json` 하나만 남기고(`--source` 옵션이 자동으로 `.gitignore` 에 추가), 그 밖에는 아무것도 추가하지 않습니다.
 6. **되돌릴 수 없는 일은 확인**: 삭제(`--delete`)와 기존 항목 덮어쓰기는 사용자 확인 후에만 하세요.
-7. 오류가 나면 원인을 쉬운 한국어로 설명하고 스스로 고쳐서 다시 시도하세요. 같은 방법으로 3번 실패하면 상황을 설명하고 사용자에게 물어보세요.
+7. **이미 올린 프로젝트인지 먼저 확인**: 현재 프로젝트 루트에 `.vibe-showcase.json` 이 있으면 그 안의 `id` 로 이미 게시된 것입니다. 새로 만들지 말고 "기존 결과물을 수정할까요, 새로 올릴까요?" 라고 물어보세요. 파일이 없어도 `SITE/projects.json` 에 비슷한 제목이 있으면 확인하세요.
+8. 오류가 나면 원인을 쉬운 한국어로 설명하고 스스로 고쳐서 다시 시도하세요. 같은 방법으로 3번 실패하면 상황을 설명하고 사용자에게 물어보세요.
 
 ---
 
@@ -97,9 +100,12 @@ cd SHOW && mkdir -p tools && cd tools && npm init -y >/dev/null && npm i playwri
 - macOS: `ffmpeg -f avfoundation -framerate 30 -t 30 -i "1:none" -vf "scale=-2:720" -c:v libx264 -pix_fmt yuv420p ...`
 - 녹화 중 에이전트가 앱을 조작할 수 없으면 사용자에게 "지금부터 30초 동안 직접 시연해 주세요" 라고 요청하세요.
 
-### 3-D. 용량 줄이기 (ffmpeg 이 있을 때)
-`ffmpeg -y -i in.webm -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -vf scale=-2:720 -movflags +faststart -an out.mp4`
-ffmpeg 이 없으면 webm 을 그대로 쓰세요. 설치가 어렵다면 무리해서 설치하지 마세요.
+### 3-D. 변환 · 압축 · 썸네일 (ffmpeg 이 있을 때)
+- webm → mp4 / 용량 줄이기: `ffmpeg -y -i in.webm -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -vf scale=-2:720 -movflags +faststart -an out.mp4`
+- 50MB 가 넘으면 `-crf 32` 로 올리거나 `-t 40` 으로 길이를 줄이세요.
+- 영상에서 썸네일 뽑기 (스크린샷이 없을 때): `ffmpeg -y -ss 5 -i SHOW/tools/out/<id>.mp4 -frames:v 1 -vf scale=1280:-2 SHOW/tools/out/<id>.jpg`
+- ffmpeg 이 없으면 webm 을 그대로 쓰세요. 설치가 어렵다면 무리해서 설치하지 마세요.
+- 썸네일이 없으면 사이트가 영상 첫 장면을 대신 보여줍니다.
 
 영상을 못 만들었거나 사용자가 원치 않으면 **썸네일(스크린샷)만**으로도 게시할 수 있습니다.
 
@@ -121,33 +127,35 @@ ffmpeg 이 없으면 webm 을 그대로 쓰세요. 설치가 어렵다면 무리
      "agent": "Claude Code"
    }
    ```
-2. **사용자에게 최종 확인**을 받습니다 (0장 3번).
-3. 추가 (영상·썸네일 파일이 있을 때만 해당 옵션을 붙입니다):
+2. **미리 보기(dry-run)** 로 실제로 저장될 내용을 뽑아 사용자에게 한국어로 보여주고 **최종 확인**을 받습니다 (0장 3번). 이 단계는 아무 파일도 바꾸지 않습니다.
    ```bash
    cd SHOW
-   node add-project.mjs --dir . --json tools/payload.json --video tools/out/<id>.webm --thumb tools/out/<id>.png
+   node add-project.mjs --dir . --json tools/payload.json --video tools/out/<id>.webm --thumb tools/out/<id>.png --dry-run
    ```
-   - 같은 `id` 가 이미 있으면 **수정**으로 동작합니다 (바꿀 필드만 payload 에 넣어도 됨). 덮어쓰기 전에 사용자에게 확인하세요.
-   - 처음 올릴 때는 샘플 카드가 자동으로 사라집니다.
-4. 저장소에 올려 게시합니다:
+3. OK 를 받으면 같은 명령에서 `--dry-run` 을 빼고 `--source <현재 프로젝트 폴더> --publish` 를 붙여 **저장 + commit + push 를 한 번에** 합니다 (영상·썸네일 파일이 있을 때만 해당 옵션을 붙입니다):
    ```bash
-   git add -A && git commit -m "add project: <id>" && git push
+   node add-project.mjs --dir . --json tools/payload.json --video tools/out/<id>.webm --thumb tools/out/<id>.png --source <현재 프로젝트 폴더> --publish
    ```
-5. 1~2분 뒤 **반드시 확인**하세요:
-   `curl -fsSL SITE/projects.js` 안에 `"id": "<id>"` 가 보이면 성공입니다. (안 보이면 1분 더 기다렸다가 다시 확인하고, 계속 안 보이면 배포 상태를 사용자에게 알려주세요.)
+   - 같은 `id` 가 이미 있으면 **수정**으로 동작합니다 (바꿀 필드만 payload 에 넣어도 됨, `updated` 날짜가 자동 기록). 덮어쓰기 전에 사용자에게 확인하세요.
+   - `--source` 는 현재 프로젝트에 `.vibe-showcase.json` (게시 id·주소) 을 남기고 `.gitignore` 에 추가합니다. 다음에 같은 프로젝트를 올리면 이 파일로 수정임을 알 수 있습니다.
+   - `--publish` 없이 저장만 했다면 직접 올립니다: `git add -A && git commit -m "add project: <id>" && git push`
+   - 처음 올릴 때는 샘플 카드가 자동으로 사라집니다. `projects.json` 도 자동으로 함께 갱신됩니다.
+4. 1~2분 뒤 **반드시 확인**하세요:
+   `curl -fsSL SITE/projects.json` 안에 `"id": "<id>"` 가 보이면 성공입니다. (안 보이면 1분 더 기다렸다가 다시 확인하고, 계속 안 보이면 배포 상태를 사용자에게 알려주세요.)
 
 ---
 
 ## 5. 수정 / 삭제
 - 수정: 4장과 같은 명령에 바꿀 필드만 담은 payload 와 같은 `id` 를 씁니다. 영상/썸네일을 바꾸면 이전 파일은 자동 삭제됩니다.
-- 삭제: **사용자 확인 후** `node add-project.mjs --dir . --delete <id>` → commit → push. 영상·썸네일 파일도 함께 지워집니다. (되돌릴 수 없어요. git 기록에는 남습니다.)
+- 삭제: 먼저 `node add-project.mjs --dir . --delete <id> --dry-run` 으로 지워질 것을 보여주고, **사용자 확인 후** `node add-project.mjs --dir . --delete <id> --source <현재 프로젝트 폴더> --publish`. 영상·썸네일 파일과 `.vibe-showcase.json` 도 함께 지워집니다. (되돌릴 수 없어요. git 기록에는 남습니다.)
 - 목록: `node add-project.mjs --dir . --list`
+- `projects.js` 를 손으로 고쳤다면: `node add-project.mjs --dir . --rebuild --publish` 로 `projects.json` 까지 맞춰 올리세요.
 
 ---
 
 ## 6. 끝나면 사용자에게 한국어로 이렇게 알려주세요
 "내 쇼케이스에 올렸어요! 👉 SITE/project.html#<id>
-(배포 반영까지 1~2분 걸릴 수 있어요.) 수정하거나 지우고 싶으면 저에게 말씀해 주세요."
+(배포 반영까지 1~2분 걸릴 수 있어요.) 데모 영상도 함께 올렸고, 배포 주소가 있으면 상세 페이지에서 '라이브 미리보기'로 바로 써볼 수 있어요. 수정하거나 지우고 싶으면 저에게 말씀해 주세요. (게시 기록은 이 프로젝트의 .vibe-showcase.json 에 남겨 두었고, git 에는 올라가지 않게 해 두었어요.)"
 
 ## 7. Windows 주의
 - PowerShell 5.1 의 `curl` 은 별칭입니다. `curl.exe` 를 쓰거나 Git Bash 를 쓰세요.
