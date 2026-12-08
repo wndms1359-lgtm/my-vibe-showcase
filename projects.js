@@ -5,8 +5,8 @@ window.SITE = {
   title: "박주은의 바이브 코딩 쇼케이스",
   owner: "박주은",
   tagline: "AI 와 함께 만든 것들을 한곳에 모아둔 나만의 갤러리입니다.",
-  url: "",                                 // 배포 후 내 사이트 주소 (예: https://park-juen.vercel.app) — 프롬프트 박스에 쓰입니다
-  repo: "",                                // 쇼케이스의 GitHub 저장소 주소 (에이전트가 여기에 push 해서 게시합니다)
+  url: "https://my-vibe-showcase.vercel.app",                                 // 배포 후 내 사이트 주소 (예: https://park-juen.vercel.app) — 프롬프트 박스에 쓰입니다
+  repo: "https://github.com/wndms1359-lgtm/my-vibe-showcase",                                // 쇼케이스의 GitHub 저장소 주소 (에이전트가 여기에 push 해서 게시합니다)
   links: { github: "", blog: "" }          // 없으면 빈 문자열
 };
 
