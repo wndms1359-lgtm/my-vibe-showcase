@@ -5,6 +5,8 @@
     "tagline": "AI 와 함께 만든 것들을 한곳에 모아둔 나만의 갤러리입니다.",
     "url": "https://my-vibe-showcase.vercel.app",
     "repo": "https://github.com/wndms1359-lgtm/my-vibe-showcase",
+    "avatar": "media/profile/avatar.png",
+    "character": "media/profile/character.png",
     "links": {
       "github": "",
       "blog": ""

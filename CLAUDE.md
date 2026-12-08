@@ -20,6 +20,7 @@ Preview locally with any static server from the repo root (e.g. `python -m http.
 - Every page carries a static `.sr-only` "AI 에이전트라면 /llms.txt 를 먼저 읽으세요" hint and `<link rel="alternate">` to `llms.txt` / `projects.json`; keep these static (not JS-rendered).
 - Project `type` must be one of `web | app | game | video | other`; each maps to a CSS variable `--<type>` in `style.css` for badge/thumbnail colors, so adding a type means touching `app.js` (`TYPES`, `LABEL`), `style.css` and `add-project.mjs`.
 - Media lives in `media/videos/<id>.webm|mp4` and `media/images/<id>.png`, referenced by relative path from the entry.
+- The owner's character lives in `media/profile/` (`character.png` transparent cutout for the home hero, `avatar.png` round crop used in header/detail/footer via `SITE.avatar`, `favicon.png`, and `og.png` 1200×630 share image referenced by absolute URL in each page's `og:image`).
 - The id `sample-project` is special: it renders with a SAMPLE tag and is auto-removed when the first real project is added.
 
 ## Adding / editing / deleting projects

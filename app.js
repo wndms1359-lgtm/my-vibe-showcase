@@ -73,12 +73,12 @@
   function layout(active) {
     const link = (key, href, label) => h("a", { class: active === key ? "on" : "", href, "aria-current": active === key ? "page" : null }, label);
     document.body.prepend(h("header", { class: "hdr" }, h("div", { class: "wrap" },
-      h("a", { class: "brand", href: "index.html" }, "VIBE", h("span", { class: "bolt" }, "⚡"), "SHOWCASE", h("span", { class: "tag" }, "MY")),
+      h("a", { class: "brand", href: "index.html" }, S.avatar ? h("img", { class: "bav", src: S.avatar, alt: "" }) : null, "VIBE", h("span", { class: "bolt" }, "⚡"), "SHOWCASE", h("span", { class: "tag" }, "MY")),
       h("nav", { class: "nav", "aria-label": "주요 메뉴" }, link("gallery", "index.html", "갤러리"), link("agents", "agents.html", "에이전트 가이드")),
       h("button", { class: "btn", type: "button", title: "에이전트가 읽는 게시 안내문 보기", onclick: openGuide }, ">_ /llms.txt"))));
     document.body.append(h("footer", { class: "foot" }, h("div", { class: "wrap" },
       h("span", {}, "Built for agents. Read ", h("a", { href: "llms.txt" }, "/llms.txt"), " · ", h("a", { href: "projects.json" }, "/projects.json")),
-      h("span", {}, (S.title || "") + " ⚡"))));
+      h("span", { class: "fme" }, S.avatar ? h("img", { src: S.avatar, alt: "" }) : null, (S.title || "") + " ⚡"))));
   }
 
   function thumb(p, withVideo) {
@@ -207,7 +207,7 @@
         h("div", { class: "box" },
           h("div", { class: "in" }, h("span", { class: "badge", style: "position:static;background:var(--" + p.type + ")" }, LABEL[p.type]),
             h("h1", {}, p.title),
-            h("div", { class: "who" }, h("div", { class: "av" }, (S.owner || "나").slice(0, 1)), h("div", {}, h("strong", {}, S.owner || ""), h("div", { style: "font-size:12px;color:var(--muted)" }, "개인")))),
+            h("div", { class: "who" }, h("div", { class: "av" }, S.avatar ? h("img", { src: S.avatar, alt: (S.owner || "") + " 프로필" }) : (S.owner || "나").slice(0, 1)), h("div", {}, h("strong", {}, S.owner || ""), h("div", { style: "font-size:12px;color:var(--muted)" }, "개인")))),
           h("div", { class: "info" },
             h("div", {}, h("span", {}, "업로드"), h("span", {}, fmt(p.date))),
             p.updated && p.updated !== p.date ? h("div", {}, h("span", {}, "수정"), h("span", {}, fmt(p.updated))) : null,

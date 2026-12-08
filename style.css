@@ -139,6 +139,16 @@ a.chip:hover{background:var(--lime)}
 .bul{margin:0;padding-left:20px}.bul li{margin:8px 0}
 .code{background:#161616;color:#eee;border:1px solid var(--line);border-radius:8px;padding:18px 20px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.7;margin:0}
 .notice{margin:14px 0 0;font-size:13px;color:var(--muted)}
+/* profile character */
+.bav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);margin-right:4px;background:var(--lime)}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.fme{display:inline-flex;align-items:center;gap:8px}.fme img{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.hero-left{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+.me{position:relative;margin:0;width:204px;padding-top:70px}
+.me img{display:block;width:204px;height:auto;filter:drop-shadow(5px 5px 0 rgba(28,27,27,.12));animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.bubble{position:absolute;top:0;right:8px;z-index:1;width:max-content;max-width:220px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.45;font-weight:600;box-shadow:3px 3px 0 var(--lime)}
+.bubble::after{content:"";position:absolute;left:40%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(max-width:860px){
   .hero,.detail{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -148,5 +158,6 @@ a.chip:hover{background:var(--lime)}
   .side{position:static}.steps{grid-template-columns:1fr}.hero{padding-top:40px}
   .flow{grid-template-columns:1fr 1fr}.rows li{grid-template-columns:1fr;gap:4px}
 }
-@media(max-width:520px){.flow{grid-template-columns:1fr}.stat{padding:20px}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.stat{padding:20px}
+  .hero-left{grid-template-columns:1fr}.me{justify-self:center;width:170px}.me img{width:170px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
